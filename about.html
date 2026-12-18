@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean Boutique | About</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">☕ Bean Boutique</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn btn-outline-light btn-sm ms-lg-3 mt-3 mt-lg-0" id="themeToggle" type="button">🌙 Dark mode</button>
+        <a class="cart-link ms-lg-3 mt-3 mt-lg-0" href="menu.html">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container"><p class="tag">A LITTLE ABOUT US</p><h1 class="page-title">More than just coffee.</h1><p class="muted">A neighborhood café built around good taste and good company.</p></div>
+  </header>
+
+  <main class="container section">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6"><div class="about-photo" role="img" aria-label="Coffee cup on a wooden café table"></div></div>
+      <div class="col-lg-6">
+        <p class="tag dark-tag">OUR STORY</p>
+        <h2>Small details make a big difference.</h2>
+        <p class="muted">Bean Boutique started with a simple idea: coffee should be more than a quick stop. It should be a moment to enjoy. We focus on carefully prepared drinks, friendly service, and a comfortable atmosphere.</p>
+        <p class="muted">Whether you are meeting a friend, studying, or taking a quiet break, there is always a seat and a cup waiting for you.</p>
+      </div>
+    </div>
+    <section class="values-panel mt-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-4"><h3>01</h3><h4>Care</h4><p>We pay attention to every cup.</p></div>
+        <div class="col-md-4"><h3>02</h3><h4>Community</h4><p>We make room for everyone.</p></div>
+        <div class="col-md-4"><h3>03</h3><h4>Consistency</h4><p>We keep quality at the heart of what we do.</p></div>
+      </div>
+    </section>
+    <div class="text-center mt-5"><h2>Curious about what we serve?</h2><a href="menu.html" class="btn btn-coffee mt-2">View the menu</a></div>
+  </main>
+
+  <footer><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span>☕ Bean Boutique</span><span>Made with care • © <span id="year"></span> Bean Boutique</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

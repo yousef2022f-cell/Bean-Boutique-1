@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean Boutique | Menu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">☕ Bean Boutique</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn btn-outline-light btn-sm ms-lg-3 mt-3 mt-lg-0" id="themeToggle" type="button">🌙 Dark mode</button>
+        <a class="cart-link ms-lg-3 mt-3 mt-lg-0" href="#cartSection">Cart <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container"><p class="tag">MADE FRESH FOR YOU</p><h1 class="page-title">Our menu.</h1><p class="muted">Find your favorite drink, add it to your cart, and enjoy.</p></div>
+  </header>
+
+  <main class="container section">
+    <div class="menu-toolbar row align-items-center g-3 mb-4">
+      <div class="col-md-7"><label class="visually-hidden" for="menuSearch">Search menu</label><input id="menuSearch" class="form-control" type="search" placeholder="Search coffee, tea, pastries..."></div>
+      <div class="col-md-5 text-md-end"><span class="muted" id="menuFeedback" aria-live="polite">Showing all menu items</span></div>
+    </div>
+
+    <div class="row g-4" id="menuList">
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="classic espresso" data-category="coffee">
+        <article class="menu-card"><div class="menu-image coffee-one"></div><div class="card-body"><span class="item-category">COFFEE</span><h3>Classic Espresso</h3><p>A rich, concentrated coffee with a smooth finish.</p><div class="card-bottom"><strong>$3.00</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="espresso">Add to cart</button></div></div></article>
+      </div>
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="vanilla latte" data-category="coffee">
+        <article class="menu-card"><div class="menu-image coffee-two"></div><div class="card-body"><span class="item-category">COFFEE</span><h3>Vanilla Latte</h3><p>Espresso, steamed milk, and a touch of vanilla.</p><div class="card-bottom"><strong>$4.50</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="latte">Add to cart</button></div></div></article>
+      </div>
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="iced mocha" data-category="coffee">
+        <article class="menu-card"><div class="menu-image coffee-three"></div><div class="card-body"><span class="item-category">COLD DRINKS</span><h3>Iced Mocha</h3><p>Chilled coffee blended with chocolate and milk.</p><div class="card-bottom"><strong>$4.75</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="mocha">Add to cart</button></div></div></article>
+      </div>
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="matcha tea" data-category="tea">
+        <article class="menu-card"><div class="menu-image tea-one"></div><div class="card-body"><span class="item-category">TEA</span><h3>Matcha Tea</h3><p>Earthy Japanese green tea with a creamy texture.</p><div class="card-bottom"><strong>$4.00</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="matcha">Add to cart</button></div></div></article>
+      </div>
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="butter croissant" data-category="bakery">
+        <article class="menu-card"><div class="menu-image pastry-one"></div><div class="card-body"><span class="item-category">BAKERY</span><h3>Butter Croissant</h3><p>Golden, flaky layers with a buttery center.</p><div class="card-bottom"><strong>$2.75</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="croissant">Add to cart</button></div></div></article>
+      </div>
+      <div class="col-sm-6 col-lg-4 menu-item" data-name="chocolate brownie" data-category="bakery">
+        <article class="menu-card"><div class="menu-image pastry-two"></div><div class="card-body"><span class="item-category">BAKERY</span><h3>Chocolate Brownie</h3><p>A soft, rich chocolate treat for your coffee break.</p><div class="card-bottom"><strong>$3.25</strong><button class="btn btn-coffee add-to-cart" type="button" data-id="brownie">Add to cart</button></div></div></article>
+      </div>
+    </div>
+    <p id="emptySearch" class="empty-state d-none">No menu items match your search. Try another word.</p>
+
+    <section id="cartSection" class="cart-panel mt-5">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><div><p class="tag dark-tag mb-1">YOUR ORDER</p><h2>Your shopping cart</h2></div><button class="btn btn-outline-coffee btn-sm" id="clearCart" type="button">Clear cart</button></div>
+      <ul id="cartItems" class="cart-items mt-3" aria-live="polite"></ul>
+      <p id="cartEmpty" class="muted mb-0">Your cart is empty. Add something delicious!</p>
+      <div class="cart-total">Total: <strong id="cartTotal">$0.00</strong></div>
+    </section>
+  </main>
+
+  <template id="cartItemTemplate">
+    <li class="cart-row"><span class="cart-item-name"></span><span class="cart-item-price"></span><button class="remove-item" type="button" aria-label="Remove item">Remove</button></li>
+  </template>
+
+  <footer><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span>☕ Bean Boutique</span><span>Made with care • © <span id="year"></span> Bean Boutique</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
